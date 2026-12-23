@@ -1,0 +1,26 @@
+{
+  "name": "@hiveintel/ndslive-tile-scene",
+  "version": "1.0.0",
+  "description": "three.js tile scene shared by the NDS.Live renders, the Tile Manager preview and the Tile Selector preview",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hnhhoan/ndslive-render-kit.git"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "exports": {
+    "./*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check-copies": "node tools/check-copies.mjs"
+  },
+  "peerDependencies": {
+    "three": "^0.173.0"
+  }
+}
