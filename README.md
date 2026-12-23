@@ -30,7 +30,7 @@ Both packages are installed straight from this repository at a release tag; ther
 
 ```json
 "dependencies": {
-  "@hiveintel/ndslive-tile-scene": "github:Hnhhoan/ndslive-render-kit#v1.0.1",
+  "@hiveintel/ndslive-tile-scene": "github:Hnhhoan/ndslive-render-kit#v1.0.2",
   "three": "^0.173.0"
 }
 ```
@@ -49,14 +49,14 @@ package has no `"type": "module"`; webpack (the renders, Tile Manager, Tile Sele
 so the package does not list it):
 
 ```
-ndslive-gateway-convert @ git+https://github.com/Hnhhoan/ndslive-render-kit@v1.0.1#subdirectory=python
+ndslive-gateway-convert @ git+https://github.com/Hnhhoan/ndslive-render-kit@v1.0.2#subdirectory=python
 ```
 
 In a Docker image without `git`, install the tag archive from codeload instead (the `github.com/.../archive/...`
 address may answer pip with an HTML page, which fails as "not a gzip file"):
 
 ```
-ndslive-gateway-convert @ https://codeload.github.com/Hnhhoan/ndslive-render-kit/tar.gz/refs/tags/v1.0.1#subdirectory=python
+ndslive-gateway-convert @ https://codeload.github.com/Hnhhoan/ndslive-render-kit/tar.gz/refs/tags/v1.0.2#subdirectory=python
 ```
 
 ```python
@@ -91,6 +91,7 @@ It lists each kit file found in the folders as `same` or `DIFFERENT` and exits w
 
 | Tag | Change |
 | --- | --- |
+| v1.0.2 | `convert_tile`: a crosswalk that is not four-cornered (e.g. clipped at a tile border) gets no stripes instead of failing the tile; lane rules other than speed limit and prohibited passage are listed as `{"type": "other", "attribute": ...}` instead of failing it (`CONVERTER_REVISION` `crosswalk-shapes-v4`) |
 | v1.0.1 | `convert_tile`: rule conditions FREQUENTLY_USED_VEHICLE_TYPES, SLOW_ROAD_USERS and OCCUPANCY are read; any other condition is listed in `conditions.unsupported` instead of failing the tile (`CONVERTER_REVISION` `rule-conditions-v3`) |
 | v1.0.0 | First release, byte-identical with NDS.Live.CQELS (see Origin) |
 

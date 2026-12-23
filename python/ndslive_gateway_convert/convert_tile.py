@@ -78,7 +78,9 @@ def _lane_rules(layer, lane_counts):
             elif attr.attribute_type_code == RulesLaneRangeAttributeType.PROHIBITED_PASSAGE:
                 entry = {"type": "prohibitedPassage"}
             else:
-                raise ValueError(f"Unsupported lane rule attribute: {attr.attribute_type_code}")
+                # other rules the Tile Selector writes (minimum / advisory speeds, overtaking and parking bans ...):
+                # listed by name; the viewers show what they know, the tile still renders
+                entry = {"type": "other", "attribute": attr.attribute_type_code.name}
             entry["conditions"] = _rule_conditions(attr)
             entries.append(entry)
         for reference, validity in zip(item.references, item.validities):
@@ -244,7 +246,9 @@ def _crosswalks(layer, local):
             mesh.start_index:mesh.start_index + mesh.num_positions]]
         corners = list(dict.fromkeys(indices))
         if len(corners) != 4 or len(indices) != 6 or max(corners) >= len(buffers.positions):
-            raise ValueError(f"Crosswalk {identifier.id} is not a rectangular mesh")
+            # stripes need a four-corner crosswalk; another shape (e.g. a crosswalk the Tile Selector clipped at a
+            # tile border) keeps its road surface but gets no stripes, instead of failing the whole tile
+            continue
         result.append({"surfaceId": identifier.id,
                        "polygonLocal": [local(_wgs(buffers.positions[index]))
                                         for index in corners],

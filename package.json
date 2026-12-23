@@ -1,6 +1,6 @@
 {
   "name": "@hiveintel/ndslive-tile-scene",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "three.js tile scene shared by the NDS.Live renders, the Tile Manager preview and the Tile Selector preview",
   "license": "UNLICENSED",
   "repository": {
