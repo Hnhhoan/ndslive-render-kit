@@ -40,8 +40,16 @@ def _rule_conditions(attribute):
                 "start": f"{period.start_time.hours:02d}:{period.start_time.minutes:02d}",
                 "end": f"{period.end_time.hours:02d}:{period.end_time.minutes:02d}",
             }
+        elif code == ConditionTypeCode.FREQUENTLY_USED_VEHICLE_TYPES:
+            # the Tile Selector writes vehicle-type conditions this way (bus, taxi, bicycle ...)
+            result["vehicleTypes"] = _bitmask_names(value.frequently_used_vehicles.vehicle_types)
+        elif code == ConditionTypeCode.SLOW_ROAD_USERS:
+            result["slowRoadUsers"] = _bitmask_names(value.slow_road_users.slow_road_users)
+        elif code == ConditionTypeCode.OCCUPANCY:
+            result["occupancy"] = int(value.occupancy.occupancy_count)
         else:
-            raise ValueError(f"Unsupported lane rule condition: {code}")
+            # one condition the viewers do not show must not stop the whole tile from rendering
+            result.setdefault("unsupported", []).append(code.name)
     return result
 
 

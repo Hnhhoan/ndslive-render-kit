@@ -6,5 +6,7 @@ preview.py is the one-call entry for previews. Change CONVERTER_REVISION wheneve
 draws, so caches keyed on it are rebuilt (tile_extras.EXTRAS_REVISION does the same for extras).
 """
 
-CONVERTER_REVISION = "unfolded-strips-v2"   # v2: a folded lane strip is resampled by arc length
+CONVERTER_REVISION = "rule-conditions-v3"   # v2: a folded lane strip is resampled by arc length;
+                                            # v3: vehicle-type / slow-road-user / occupancy rule conditions are read,
+                                            #     other conditions are listed (conditions.unsupported), not fatal
 GATEWAY_FILES = ("convert_tile.py", "decode_tile.py", "tile_extras.py")

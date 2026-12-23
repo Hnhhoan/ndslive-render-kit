@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ndslive-gateway-convert"
-version = "1.0.0"
+version = "1.0.1"
 description = "Encoded NDS.Live tile -> geometry.glb, metadata.json and extras, as the NDS.Live lane gateway serves them"
 requires-python = ">=3.10"
 # The NDS.Live SDK (ndslive, zserio) is licensed by NDS e.V. and not on PyPI: install the package into an image that
